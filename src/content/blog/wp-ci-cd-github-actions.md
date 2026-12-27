@@ -1,6 +1,6 @@
 ---
-title: WordPress 主题/插件的 CI/CD：GitHub Actions 到服务器
-description: 用 GitHub Actions 构建主题/插件并部署到服务器，含维护模式、缓存清理与回滚策略。
+title: 用 GitHub Actions 发布 WordPress 主题和插件
+description: 在 GitHub Actions 里构建主题，上传到服务器，再用 WP-CLI 清缓存。
 pubDate: 2025-10-07
 updatedDate: 2025-10-07
 lang: zh-CN

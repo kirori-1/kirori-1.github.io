@@ -1,6 +1,6 @@
 ---
-title: WordPress 的 Nginx + PHP-FPM 调优手册（面向 1–5 万日 PV）
-description: 从 Nginx、PHP-FPM、OPcache、Redis 到监控与压测，给出稳健的调优参考值与配置示例。
+title: WordPress 的 Nginx 和 PHP-FPM 配置笔记
+description: 日访问量一到五万的站点，可以从这几项进程池和缓存设置开始调。
 pubDate: 2025-10-07
 updatedDate: 2025-10-07
 lang: zh-CN

@@ -1,30 +1,31 @@
 ---
-import BaseHead from "../components/BaseHead.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
+import Layout from "../components/Layout.astro";
 ---
-
-<!doctype html>
-<html lang="ja">
-  <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-  </head>
-  <body>
-    <Header />
-    <main>
-      <h1>🧑‍💻 技術プロジェクト</h1>
-      <ul>
-        <li>
-          🎧 <strong>Web Audio プレイヤー</strong><br />
-          Vue + Web Audio API による音声波形の可視化プレイヤー
-        </li>
-        <li>
-          📄 <strong>Astro Markdown ブログシステム</strong><br />
-          簡単に投稿できるミニマルな静的ブログシステム
-        </li>
-      </ul>
-    </main>
-    <Footer />
-  </body>
-</html>
+<Layout title="作品" description="Music Summer 互动叙事原型、现场音响与灯光设计、游戏音效和 Web 开发作品。">
+  <div class="page-title"><h1>作品 <em>Selected Works</em></h1></div>
+  <div class="jump"><a href="#music-summer">互动叙事</a><a href="#stage">舞台与现场</a><a href="#sound">游戏音效</a><a href="#web">Web 开发</a><a href="/music/">音乐作品</a><a href="/studio/">工作室</a></div>
+  <section class="spread" id="music-summer">
+    <div class="photo"><img src="/notes/dialogue.webp" width="1600" height="609" alt="Music Summer 里，乐队成员在排练室对话" /></div>
+    <div class="copy">
+      <span class="kicker">游戏原型　/　Unity · Ink</span>
+      <h2>Music Summer</h2>
+      <p>我在用 Unity 和 Ink 做一部关于大学生组乐队的视觉小说。写到第一次排练，做了个能拖动乐器的调音界面。</p>
+      <p>鼓、贝斯、两把吉他和钢琴可以一起放，也能拆开来听。排练结束后，队友该说什么，我还在试。</p>
+      <a class="text-link" href="/notes/#mix">看排练界面</a><a class="text-link" href="/blog/music-summer-rehearsal/">读剧本笔记</a>
+    </div>
+  </section>
+  <section class="spread" id="stage">
+    <a class="photo" href="/notes/#tgs"><img src="/notes/tgs.webp" width="1440" height="810" loading="lazy" alt="东京电玩展 2025《追逐卡蕾多》展台" /></a>
+    <div class="copy">
+      <span class="kicker">舞台音响与灯光</span>
+      <h2>东京电玩展 2025</h2>
+      <p>在《追逐卡蕾多》的展台，我负责舞台音响和灯光设计。</p>
+      <a class="text-link" href="/notes/#tgs">看观众席视角</a>
+      <h3>BIKN 日本独立音乐祭</h3>
+      <p>我负责现场音响设计。</p>
+      <a class="text-link" href="/notes/#bikn">看调音台视角</a>
+    </div>
+  </section>
+  <section class="entry" id="sound"><h2>游戏音效</h2><div><h3>《枝江往事》</h3><p>我做了游戏里的全部音效，也调了声音平衡。</p><a class="text-link" href="/blog/zhijiang-sound/">读完工感言和音效单</a></div></section>
+  <section class="entry" id="web"><h2>Web 开发</h2><div><h3>Web Audio 播放器</h3><p>使用 Vue 和 Web Audio API 显示播放中的音频波形。</p><h3>Kirori 个人网站</h3><p>用 Astro 构建静态页面，用 Markdown 编写和整理技术文章。</p><a class="text-link" href="/programming/">阅读开发笔记</a></div></section>
+</Layout>

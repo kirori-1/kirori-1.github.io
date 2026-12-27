@@ -1,6 +1,6 @@
 ---
 title: WordPress 安全加固清单
-description: 覆盖核心/插件更新、文件权限、XML-RPC/REST 控制、Nginx 限速、Fail2ban/防火墙、WAF/CDN 策略与备份演练。
+description: 限制登录请求，关闭后台文件编辑，定期试一次备份恢复。
 pubDate: 2025-10-07
 updatedDate: 2025-10-07
 lang: zh-CN

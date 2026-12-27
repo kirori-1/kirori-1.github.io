@@ -1,0 +1,62 @@
+---
+import Layout from "./Layout.astro";
+import { getCollection } from "astro:content";
+import { getCategoryById } from "../config/categories";
+const { category = "all" } = Astro.props;
+const sections = ["philosophy", "scriptwriting", "audio", "programming", "wordpress", "tools"].map(id => getCategoryById(id)!);
+const posts = await getCollection("blog", ({ data }) => !data.draft);
+const groups = sections.map(section => ({
+  ...section,
+  posts: posts.filter(post => post.data.tags?.some(tag => section.tags.includes(tag)))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)),
+}));
+const shown = groups.filter(group => category === "all" ? group.id !== "tools" : group.id === category);
+const name = category === "all" ? "文章" : category === "tools" ? "格式示例" : getCategoryById(category)!.name;
+---
+<Layout title={name} section="/blog/">
+  <div class="page-title"><h1>{name} <em>{category === "all" ? "Writing" : "Archive"}</em></h1></div>
+  <div class="jump">
+    <a href="/blog/" aria-current={category === "all" ? "page" : undefined}>全部文章</a>
+    {groups.filter(g => g.id !== "tools").map(g =>
+      <a href={`/${g.id}/`} aria-current={category === g.id ? "page" : undefined}>{g.name} <small>{g.posts.length}</small></a>
+    )}
+  </div>
+  {shown.map(group => (
+    <section class="collection">
+      {category === "all" && <h2><a href={`/${group.id}/`}>{group.name}</a></h2>}
+      {group.posts.map(({ id, data }) => (
+        <a class="row" href={`/blog/${id}/`} data-tags={JSON.stringify(data.tags)}>
+          <time datetime={data.pubDate.toISOString()}>{data.pubDate.toISOString().slice(0, 10).replaceAll("-", ".")}</time>
+          <span>{data.title}</span>
+        </a>
+      ))}
+    </section>
+  ))}
+  <div class="topics">
+    <a href="/notes/">图文手记</a>
+    <a href="/rss.xml">订阅文章 RSS</a>
+  </div>
+</Layout>
+<script>
+  const query = new URLSearchParams(location.search);
+  const category = query.get("category");
+  if (location.pathname.replace(/\/$/, "") === "/blog" && category) {
+    const route = category === "creative" ? "scriptwriting" : category;
+    if (["audio", "programming", "wordpress", "tools", "philosophy", "scriptwriting"].includes(route)) {
+      query.delete("category");
+      location.replace("/" + route + "/" + (query.size ? "?" + query : ""));
+    }
+  }
+  const tag = query.get("tag");
+  if (tag) {
+    const rows = [...document.querySelectorAll<HTMLAnchorElement>("[data-tags]")];
+    const matches = rows.filter(row => JSON.parse(row.dataset.tags!).includes(tag));
+    if (matches.length) {
+      document.querySelector("h1")!.textContent = tag;
+      rows.forEach(row => row.hidden = !matches.includes(row));
+      document.querySelectorAll<HTMLElement>(".collection").forEach(section => {
+        section.hidden = !section.querySelector(".row:not([hidden])");
+      });
+    }
+  }
+</script>

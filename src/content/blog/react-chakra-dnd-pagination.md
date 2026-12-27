@@ -1,6 +1,6 @@
 ---
-title: 在 React + Chakra UI 中实现文件夹拖拽排序与分页管理：一个内部系统的实战案例
-description: 使用 React、Chakra UI 与 dnd-kit 实现文档管理模块的架构设计、拖拽排序、分页与踩坑记录，并介绍 Vite mock 与 Option/Result 风格的错误处理。
+title: 用 React 给文件夹做拖拽排序和分页
+description: 拖动文件夹时，卡片总会偏出去一截。最后把 Chakra UI 的样式和 dnd-kit 的位移分到两层，才解决了这个问题。
 pubDate: 2025-10-07
 updatedDate: 2025-10-07
 lang: zh-CN
@@ -15,10 +15,7 @@ draft: false
 heroImage: /images/blog/react-chakra-dnd-pagination-cover.jpg
 ---
 
-## 前言
-
-在日常的企业内部系统开发中，文档与文件夹的管理是非常常见的功能模块。看似简单的「列表 + 拖拽 + 分页」，实际开发中往往牵一发而动全身。  
-本文将分享我在使用 React、Chakra UI 和 dnd-kit 构建文档管理系统时的架构设计与踩坑经验，适合对前端工程体系化实现感兴趣的读者。
+这页把文件和文件夹排在同一个列表里。可以往下翻页，也可以按住一张卡片拖到别处。麻烦的是，松手以后，列表里的顺序、卡片的位置和下一次加载的数据都得对得上。
 
 ## 技术栈与背景
 
@@ -27,7 +24,7 @@ heroImage: /images/blog/react-chakra-dnd-pagination-cover.jpg
 - **dnd-kit**：实现文件夹/文件卡片的拖拽排序  
 - **Vite**：构建工具，提供快速的本地开发与 mock 支持  
 - **TypeScript**：保证类型安全  
-- **Rust 风格 Option/Result**：自定义工具，提升 API 异常处理的优雅度
+- **Rust 风格 Option/Result**：区分空值和请求错误
 
 ### 系统目标
 
@@ -35,7 +32,7 @@ heroImage: /images/blog/react-chakra-dnd-pagination-cover.jpg
 - 拖拽排序与层级管理  
 - 分页加载  
 - 文件夹/文件的创建、重命名与删除  
-- mock 与真实 API 的无缝切换
+- 在 mock 和真实 API 之间切换
 
 ## 架构设计
 
@@ -115,11 +112,7 @@ UI 完全由 Chakra 组件（`Grid`, `Spinner`, `Button`）来拼装，实现逻
 ### Vite mock 热更新异常
 初期使用 `vite-plugin-mock` 时，mock 路径和环境变量没对齐，导致 POST 请求 404。最终通过 `VITE_USE_MOCK` + `vite.config.ts` 的路径重写解决。
 
-## 总结
-
-这个文档管理模块的开发让我意识到：**一个前端模块的复杂度，不在 UI，而在状态、交互和扩展性上**。通过合理的状态管理、逻辑抽象与工具组合，可以让复杂模块保持清晰的架构。
-
-未来可扩展：
+## 还没做的部分
 
 - 文件夹树形结构  
 - 跨文件夹拖拽移动  

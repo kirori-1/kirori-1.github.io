@@ -1,6 +1,6 @@
 ---
-title: WordPress 备份与灾备：WP-CLI + 数据库 + 媒体
-description: 用 WP-CLI、mysqldump、对象存储版本控制，搭建可验证的备份/恢复流程，并提供最小化 DR 演练脚本。
+title: WordPress 备份之后，怎么恢复？
+description: 用 mysqldump 导出数据库，打包上传目录。恢复后，再用 WP-CLI 替换域名并清理缓存。
 pubDate: 2025-10-07
 updatedDate: 2025-10-07
 lang: zh-CN

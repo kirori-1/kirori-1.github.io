@@ -1,6 +1,6 @@
 ---
-title: 用 Zustand 组织文档页状态：UI、数据与分页的三段式分离
-description: 把 UI 状态、数据状态与分页状态分层管理，避免副作用与渲染风暴。
+title: 文档列表的分页状态放在哪儿？
+description: 弹窗开没开、当前文件夹里有什么、下一页还有没有数据，我在 Zustand 里分开存。
 pubDate: 2025-10-07
 updatedDate: 2025-10-07
 lang: zh-CN

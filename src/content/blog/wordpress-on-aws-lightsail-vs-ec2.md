@@ -1,6 +1,6 @@
 ---
-title: WordPress 部署在 AWS：Lightsail vs EC2 的取舍与落地
-description: 结合实际项目，总结在 AWS 上用 Lightsail 与 EC2 部署 WordPress 的架构取舍、运维复杂度、可扩展性与迁移路径，并给出最小可行架构示例与 Terraform 片段。
+title: 在 AWS 上装 WordPress，选 Lightsail 还是 EC2？
+description: 小站起步要管哪些东西，往后想把数据库拆出去，又要怎么迁。
 pubDate: 2025-10-07
 updatedDate: 2025-10-07
 lang: zh-CN

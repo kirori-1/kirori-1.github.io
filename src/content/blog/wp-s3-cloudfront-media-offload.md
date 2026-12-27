@@ -1,6 +1,6 @@
 ---
-title: WordPress 媒体上云：S3 + CloudFront 的落地与回滚预案
-description: 将媒体迁移到 S3，并通过 CloudFront 分发，覆盖 IAM 策略、插件选择、缓存与失效策略、常见坑与回滚方案。
+title: 把 WordPress 媒体库搬到 S3
+description: 图片交给 CloudFront 分发。搬完检查缓存和权限，保留切回本地的办法。
 pubDate: 2025-10-07
 updatedDate: 2025-10-07
 lang: zh-CN

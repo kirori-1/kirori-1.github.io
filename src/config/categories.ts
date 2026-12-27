@@ -92,14 +92,14 @@ export const categories: Category[] = [
   },
   {
     id: "philosophy",
-    name: "哲学学习",
-    description: "哲学思考、思辨文章、理论学习等",
+    name: "随笔",
+    description: "项目随笔和旧稿",
     icon: "🤔",
     color: "indigo",
-    tags: ["哲学", "思辨", "理论", "思考", "学习", "智慧"],
+    tags: ["随笔", "哲学", "思辨", "理论", "思考", "学习", "智慧"],
   },
   {
-    id: "creative",
+    id: "scriptwriting",
     name: "剧本创作",
     description: "剧本写作、创作技巧、故事创作等",
     icon: "📝",

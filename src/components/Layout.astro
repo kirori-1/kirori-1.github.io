@@ -1,29 +1,72 @@
 ---
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import BaseHead from "../components/BaseHead.astro";
-
-interface LayoutProps {
-  title: string;
-  description: string;
-  image?: string;
-}
-const { title, description, image } = Astro.props;
+import "../journal.css";
+const { title, description, section } = Astro.props;
+const navigation = [
+  ["首页", "/"], ["图文", "/notes/"], ["文章", "/blog/"], ["作品", "/projects/"], ["关于", "/about/"],
+];
+const active = section || Astro.url.pathname;
 ---
-
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
   <head>
-    <BaseHead title={title} description={description} image={image} />
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wang Jiaqi / Kirori</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? title + " — Kirori" : "Kirori — Wang Jiaqi"}</title>
+    <meta name="description" content={description || "Kirori，往返于东京和北京。现场调音、游戏音效和写代码时记下来的事。"} />
+    <link rel="icon" href="/logo.png" />
+    <link rel="alternate" type="application/rss+xml" title="Kirori" href="/rss.xml" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   </head>
-  <body class="bg-white dark:bg-zinc-950 text-black dark:text-white font-sans">
-    <Header />
-    <main>
-      <slot />
-    </main>
-    <Footer />
+  <body>
+    <header>
+      <a href="/" class="brand" aria-label="Kirori 首页">
+        <svg width="37" height="32" viewBox="0 0 37 32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+          <path d="M2 12v8m5-13v18M12 3v26M17 8v16M22 0v32M27 6v20M32 10v12M37 14v4" />
+        </svg>
+        Kirori
+      </a>
+      <nav id="navigation" aria-label="主导航">
+        {navigation.map(([label, url]) => <a href={url} aria-current={url === active ? "page" : undefined}>{label}</a>)}
+      </nav>
+      <div class="clock" aria-label="东京时间">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" /><ellipse cx="12" cy="12" rx="4.5" ry="10" /><path d="M2 12h20M4.2 6.2Q12 10 19.8 6.2M4.2 17.8Q12 14 19.8 17.8" />
+        </svg>
+        Tokyo <time id="tokyo">JST</time>
+      </div>
+      <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="导航菜单">
+        <svg width="26" height="26" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 9h22M2 17h22" /></svg>
+      </button>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <span>© {new Date().getFullYear()} Wang Jiaqi</span>
+      <a href="/rss.xml">RSS</a>
+      <a href="/contact/">联系我</a>
+    </footer>
+    <script>
+      const clock = document.querySelector("#tokyo")!;
+      const tokyo = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tokyo", timeStyle: "medium" });
+      const tick = () => { clock.textContent = tokyo.format(new Date()); };
+      tick();
+      setInterval(tick, 1000);
+
+      const menu = document.querySelector<HTMLButtonElement>("#menu")!;
+      const header = document.querySelector("header")!;
+      function setMenu(open: boolean) {
+        menu.setAttribute("aria-expanded", String(open));
+        header.classList.toggle("open", open);
+      }
+      menu.onclick = () => setMenu(!header.classList.contains("open"));
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && header.classList.contains("open")) {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+      document.addEventListener("click", event => {
+        if (!header.contains(event.target as Node)) setMenu(false);
+      });
+    </script>
   </body>
 </html>

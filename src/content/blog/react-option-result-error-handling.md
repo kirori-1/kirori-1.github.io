@@ -1,6 +1,6 @@
 ---
-title: 用 Rust 風格 Option/Result 改善 React 錯誤處理（含實戰代碼）
-description: 在 React + TypeScript 專案中，引入 Rust 風格 Option/Result 來統一空值與錯誤分支處理，提升可讀性與可測試性。
+title: 在 React 裡用 Option 和 Result 處理錯誤
+description: 資料為空和請求失敗，畫面上該怎麼分開處理？這裡用 TypeScript 寫一個例子。
 pubDate: 2025-10-07
 updatedDate: 2025-10-07
 lang: zh-CN
@@ -65,4 +65,3 @@ export async function fetchFolderList(pid: string | null, page = 1) {
 
 - `Option` 把「可能沒值」變成顯式分支
 - `Result` 把「可能失敗」變成顯式分支
-- 降噪、提升維護性

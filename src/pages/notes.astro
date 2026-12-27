@@ -1,0 +1,23 @@
+---
+import Layout from "../components/Layout.astro";
+import notes from "../notes.json";
+---
+<Layout title="图文手记" description="BIKN 音乐祭、东京电玩展、《Music Summer》和一段钢琴的 EQ。">
+  <div class="page-title"><h1>图文手记 <em>Field Notes</em></h1></div>
+  <div class="jump">
+    {notes.map(note => <a href={`#${note.id}`}>{note.category}</a>)}
+  </div>
+  {notes.map(note => (
+    <article class="spread" id={note.id}>
+      <a class="photo" href={`/notes/${note.id}.webp`} aria-label={`查看大图 · ${note.alt}`}>
+        <img src={`/notes/${note.id}.webp`} width={note.width} height={note.height} alt={note.alt} />
+      </a>
+      <div class="copy">
+        <span class="kicker">{note.category}</span>
+        <h2><a href={`#${note.id}`}>{note.title}</a></h2>
+        {note.text.split("\n\n").map(paragraph => <p>{paragraph}</p>)}
+        <a class="text-link" href={note.link}>{note.label}</a>
+      </div>
+    </article>
+  ))}
+</Layout>

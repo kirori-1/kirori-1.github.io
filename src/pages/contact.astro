@@ -1,31 +1,7 @@
 ---
-import BaseHead from "../components/BaseHead.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
+import Layout from "../components/Layout.astro";
 ---
-
-<!doctype html>
-<html lang="en">
-  <head>
-    <BaseHead title="Contact Kirori" description="Get in touch with Kirori." />
-  </head>
-  <body>
-    <header>
-      <img src="/logo.png" alt="Kirori's Logo" width="100" height="100" />
-      <h1>Contact Kirori</h1>
-    </header>
-    <main>
-      <h1>📬 連絡先</h1>
-      <ul>
-        <li>📧 メール：qiloli762@gmail.com</li>
-        <li>
-          🎸 SoundCloud：<a href="https://soundcloud.com/yourname">yourname</a>
-        </li>
-        <li>💻 GitHub：<a href="https://github.com/kirori-1">kirori-1</a></li>
-        <li>🗼 所在地：東京 Tokyo</li>
-      </ul>
-    </main>
-    <Footer />
-  </body>
-</html>
+<Layout title="联系" section="/about/">
+  <div class="page-title"><h1>联系 <em>Contact</em></h1></div>
+  <section class="entry"><h2>Kirori</h2><div><p>东京 / 北京</p><a class="text-link" href="mailto:qiloli762@gmail.com">给我发邮件</a><a class="text-link" href="https://github.com/kirori-1">GitHub · kirori-1</a><a class="text-link" href="/studio/">工作室与设备</a></div></section>
+</Layout>
